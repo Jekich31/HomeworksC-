@@ -64,6 +64,45 @@ namespace Project26._04
             Console.WriteLine("\nMin = " + min);
             Console.WriteLine("Max = " + max);
             Console.WriteLine("Sum between them = " + sum);
+            Console.WriteLine();
+            Console.WriteLine();
+
+
+
+
+            //task3
+            Console.Write("Enter text(eng): ");
+            string text = Console.ReadLine();
+
+            Console.Write("Enter the shift: ");
+            int key = int.Parse(Console.ReadLine());
+
+            string encrypted = Encrypt(text, key);
+            Console.WriteLine("Encrypted: " + encrypted);
+
+            string decrypted = Encrypt(encrypted, -key);
+            Console.WriteLine("Decrypted: " + decrypted);
+        }
+
+        static string Encrypt(string text, int key)
+        {
+            string result = "";
+
+            foreach (char c in text)
+            {
+                if (char.IsLetter(c))
+                {
+                    char offset = char.IsUpper(c) ? 'A' : 'a';
+                    char newChar = (char)((c - offset + key + 26) % 26 + offset);
+                    result += newChar;
+                }
+                else
+                {
+                    result += c;
+                }
+            }
+
+            return result;
         }
     }
 }
